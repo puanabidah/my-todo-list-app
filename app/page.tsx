@@ -32,6 +32,12 @@ export default function Home() {
     setTodos(updatedTodos);
   };
 
+  const deleteTask = (id: number) => {
+    const updatedTodos = todos.filter((todo) => todo.id !== id);
+    setTodos(updatedTodos);
+    console.log(updatedTodos);
+  };
+
   return (
     <main className="min-h-screen bg-slate-100 flex flex-col items-center justify-center p-4">
       <div className="bg-white flex items-center justify-center flex-col w-full max-w-md min-h-60 shadow-2xl rounded-xl p-6">
@@ -76,7 +82,10 @@ export default function Home() {
               >
                 {todo.text}
               </span>
-              <button className="text-red-500 text-sm hover:underline">
+              <button
+                onClick={() => deleteTask(todo.id)}
+                className="text-red-500 text-sm hover:underline"
+              >
                 Delete
               </button>
             </li>
